@@ -36,6 +36,9 @@
 
 	function handleScroll(event: WheelEvent) {
 		value -= event.deltaY / 12;
+		if (value < 0) value = 0;
+		if (value > 255) value = 255;
+
 		colors.update((c) => ({ ...c, [color]: value }));
 	}
 </script>

@@ -1,17 +1,21 @@
 <script lang="ts">
 	import { colors } from '$lib/stores/colors';
+	import Output from '$lib/output/output.svelte';
 	import { resolve } from '$app/paths';
 
 	const { red, green, blue } = $colors;
 </script>
 
-<div style:--red={red} style:--green={green} style:--blue={blue}></div>
+<div style:--red={red} style:--green={green} style:--blue={blue}>
+	<Output />
+</div>
 
-<a href={resolve('/')}>Restart</a>
+<a href={resolve('/')}>RESTART</a>
 
 <style>
 	div {
 		background-color: rgb(var(--red), var(--green), var(--blue));
+		position: relative;
 	}
 
 	a {
